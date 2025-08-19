@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="VcsDirectoryMappings">
+    <mapping directory="" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/all/eps-config" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/all/invoices-v2" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/all/meter-readings-v2" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/all/mobile-app-api" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/all/portal" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/all/website-portal-api" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/frontend-core" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/website" vcs="Git" />
+  </component>
+</project>
