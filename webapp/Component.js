@@ -1,8 +1,9 @@
 sap.ui.define([
-	"sap/ui/core/UIComponent",
-	"sap/ui/Device",
-	"ZIPK/hkn/model/models"
-], function (UIComponent, Device, models) {
+        "sap/ui/core/UIComponent",
+        "sap/ui/Device",
+        "ZIPK/hkn/model/models",
+        "ZIPK/hkn/localservice/mockserver"
+], function (UIComponent, Device, models, mockserver) {
 	"use strict";
 
 	return UIComponent.extend("ZIPK.hkn.Component", {
@@ -16,15 +17,18 @@ sap.ui.define([
 		 * @public
 		 * @override
 		 */
-		init: function () {
-			// call the base component's init function
-			UIComponent.prototype.init.apply(this, arguments);
+                init: function () {
+                        mockserver.init();
 
-			// enable routing
-			this.getRouter().initialize();
+                        // call the base component's init function
+                        UIComponent.prototype.init.apply(this, arguments);
 
-			// set the device model
-			this.setModel(models.createDeviceModel(), "device");
-		}
-	});
+                        // enable routing
+                        this.getRouter().initialize();
+
+                        // set the device model
+                        this.setModel(models.createDeviceModel(), "device");
+                        this.setModel(models.createViewModel(), "view");
+                }
+        });
 });

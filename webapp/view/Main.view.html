@@ -1,8 +1,21 @@
 <template data-controller-name="ZIPK.hkn.controller.Main">
-	<div id="app" data-sap-ui-type="sap.m.App">
-		<div id="page" data-sap-ui-type="sap.m.Page" data-title="{i18n>title}">
-			<div data-sap-ui-aggregation="content">
-			</div>
-		</div>
-	</div>
+        <div id="app" data-sap-ui-type="sap.m.App">
+                <div id="page" data-sap-ui-type="sap.m.Page" data-title="HKN - Dauerauftrag erstellen">
+                        <div data-sap-ui-aggregation="content">
+                                <div data-sap-ui-type="sap.m.VBox" data-width="100%">
+                                        <div data-sap-ui-type="sap.m.Title" data-level="H2" data-text="1. Zuordnung SAP"></div>
+                                        <div data-sap-ui-type="sap.m.MessageStrip" data-text="Die HKN der Anlage können durch den Anlagenbetreiber an Primeo abgetreten werden. Die Vergütung hierzu erfolgt über einen Dauerauftrag. Dieser wird für jede Anlage angelegt. Hierzu muss zunächst die Pronovo-Mail dem SAP-Eintrag zugeordnet werden." data-showIcon="false"></div>
+                                        <div data-sap-ui-type="sap.m.HBox" data-justifyContent="End">
+                                                <div data-sap-ui-type="sap.m.Link" data-text="SAP anzeigen" data-press="onOpenSap"></div>
+                                        </div>
+                                        <div data-sap-ui-type="sap.m.Label" data-text="Projektnummer aus Pronovo-Mail"></div>
+                                        <div data-sap-ui-type="sap.m.Input" data-value="{view>/project}" data-showValueHelp="true" data-valueHelpRequest="onValueHelpProject"></div>
+                                        <div data-sap-ui-type="sap.m.Text" data-text="oder"></div>
+                                        <div data-sap-ui-type="sap.m.Label" data-text="Messpunktnummer aus Pronovo-Mail"></div>
+                                        <div data-sap-ui-type="sap.m.Input" data-value="{view>/meteringPoint}" data-showValueHelp="true" data-valueHelpRequest="onValueHelpMetering"></div>
+                                        <div data-sap-ui-type="sap.m.Button" data-text="suchen" data-press="onSearch"></div>
+                                </div>
+                        </div>
+                </div>
+        </div>
 </template>

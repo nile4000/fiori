@@ -4,13 +4,20 @@ sap.ui.define([
 ], function (JSONModel, Device) {
 	"use strict";
 
-	return {
+        return {
 
-		createDeviceModel: function () {
-			var oModel = new JSONModel(Device);
-			oModel.setDefaultBindingMode("OneWay");
-			return oModel;
-		}
+                createDeviceModel: function () {
+                        var oModel = new JSONModel(Device);
+                        oModel.setDefaultBindingMode("OneWay");
+                        return oModel;
+                },
 
-	};
+                createViewModel: function () {
+                        return new JSONModel({
+                                project: "",
+                                meteringPoint: ""
+                        });
+                }
+
+        };
 });
