@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0"
+  xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx"
+  xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata">
+  <edmx:DataServices m:DataServiceVersion="2.0">
+    <Schema Namespace="ZISU_HKN_SRV" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+
+      <!-- ========= Entity Types ========= -->
+      <EntityType Name="Installation">
+        <Key><PropertyRef Name="InstallationId"/></Key>
+        <Property Name="InstallationId" Type="Edm.String" Nullable="false" MaxLength="20"/>
+        <Property Name="PremiseId"      Type="Edm.String" MaxLength="20"/>
+        <Property Name="Ort"            Type="Edm.String" MaxLength="40"/>
+        <Property Name="Strasse"        Type="Edm.String" MaxLength="60"/>
+        <Property Name="HausNr"         Type="Edm.String" MaxLength="10"/>
+        <Property Name="PLZ"            Type="Edm.String" MaxLength="10"/>
+        <Property Name="Netz"           Type="Edm.String" MaxLength="20"/>
+        <Property Name="Verbrauchsstellentyp" Type="Edm.String" MaxLength="10"/>
+        <!-- Links -->
+        <NavigationProperty Name="MeteringPoint" Relationship="ZISU_HKN_SRV.Assoc_Installation_MeteringPoint" FromRole="FromInstallation" ToRole="ToMeteringPoint"/>
+        <NavigationProperty Name="Devices"       Relationship="ZISU_HKN_SRV.Assoc_Installation_Devices"        FromRole="FromInstallation" ToRole="ToDevice"/>
+        <NavigationProperty Name="Tariff"        Relationship="ZISU_HKN_SRV.Assoc_Installation_Tariff"         FromRole="FromInstallation" ToRole="ToTariff"/>
+        <NavigationProperty Name="BusinessPartner" Relationship="ZISU_HKN_SRV.Assoc_Installation_BP"          FromRole="FromInstallation" ToRole="ToBP"/>
+        <NavigationProperty Name="PVDetails"     Relationship="ZISU_HKN_SRV.Assoc_Installation_PVDetails"      FromRole="FromInstallation" ToRole="ToPV"/>
+        <NavigationProperty Name="ProcessStatus" Relationship="ZISU_HKN_SRV.Assoc_Installation_ProcessStatus"  FromRole="FromInstallation" ToRole="ToPS"/>
+        <NavigationProperty Name="ContractAccount" Relationship="ZISU_HKN_SRV.Assoc_Installation_CA"           FromRole="FromInstallation" ToRole="ToCA"/>
+      </EntityType>
+
+      <EntityType Name="MeteringPoint">
+        <Key><PropertyRef Name="MeteringPointId"/></Key>
+        <Property Name="MeteringPointId" Type="Edm.String" Nullable="false" MaxLength="30"/>
+        <Property Name="Zaehpunkttyp"    Type="Edm.String" MaxLength="10"/>
+        <Property Name="Standortzusatz"  Type="Edm.String" MaxLength="60"/>
+      </EntityType>
+
+      <EntityType Name="Device">
+        <Key><PropertyRef Name="DeviceId"/></Key>
+        <Property Name="DeviceId"     Type="Edm.String" Nullable="false" MaxLength="18"/>
+        <Property Name="SerialNumber" Type="Edm.String" MaxLength="30"/>
+        <Property Name="Kategorie"    Type="Edm.String" MaxLength="20"/>
+        <Property Name="EinbauDatum"  Type="Edm.DateTime" Precision="0"/>
+      </EntityType>
+
+      <EntityType Name="Tariff">
+        <Key><PropertyRef Name="TariffId"/></Key>
+        <Property Name="TariffId"   Type="Edm.String" Nullable="false" MaxLength="20"/>
+        <Property Name="Tariftyp"   Type="Edm.String" MaxLength="20"/>
+        <Property Name="GueltigAb"  Type="Edm.DateTime" Precision="0"/>
+        <Property Name="GueltigBis" Type="Edm.DateTime" Precision="0"/>
+      </EntityType>
+
+      <EntityType Name="BusinessPartner">
+        <Key><PropertyRef Name="BpId"/></Key>
+        <Property Name="BpId"    Type="Edm.String" Nullable="false" MaxLength="10"/>
+        <Property Name="Anrede"  Type="Edm.String" MaxLength="15"/>
+        <Property Name="Name1"   Type="Edm.String" MaxLength="40"/>
+        <Property Name="Name2"   Type="Edm.String" MaxLength="40"/>
+        <Property Name="Strasse" Type="Edm.String" MaxLength="60"/>
+        <Property Name="PLZ"     Type="Edm.String" MaxLength="10"/>
+        <Property Name="Ort"     Type="Edm.String" MaxLength="40"/>
+        <Property Name="Rolle"   Type="Edm.String" MaxLength="20"/>
+      </EntityType>
+
+      <EntityType Name="ContractAccount">
+        <Key><PropertyRef Name="ContractAccountId"/></Key>
+        <Property Name="ContractAccountId" Type="Edm.String" Nullable="false" MaxLength="12"/>
+      </EntityType>
+
+      <EntityType Name="PVDetails">
+        <Key><PropertyRef Name="InstallationId"/></Key>
+        <Property Name="InstallationId"     Type="Edm.String" Nullable="false" MaxLength="20"/>
+        <Property Name="Inbetriebnahme"     Type="Edm.DateTime" Precision="0"/>
+        <Property Name="DCLeistung_kWp"     Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="ACLeistungSumme_kW" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="ACLeistungL1_kW"    Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="ACLeistungL2_kW"    Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="ACLeistungL3_kW"    Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="Bauart"             Type="Edm.String"  MaxLength="20"/>
+        <Property Name="Panelflaeche_m2"    Type="Edm.Decimal" Precision="13" Scale="2"/>
+        <Property Name="NennJahresprod_kWh" Type="Edm.Decimal" Precision="15" Scale="0"/>
+        <Property Name="Abnahmeprotokoll"   Type="Edm.DateTime" Precision="0"/>
+        <Property Name="Beglaubigung"       Type="Edm.DateTime" Precision="0"/>
+        <Property Name="VNBPortalAbschluss" Type="Edm.DateTime" Precision="0"/>
+        <Property Name="PronovoNr"          Type="Edm.String"   MaxLength="30"/>
+      </EntityType>
+
+      <EntityType Name="ProcessStatus">
+        <Key><PropertyRef Name="InstallationId"/></Key>
+        <Property Name="InstallationId" Type="Edm.String" Nullable="false" MaxLength="20"/>
+        <Property Name="TAG_Status"     Type="Edm.String" MaxLength="20"/>
+        <Property Name="IA_Status"      Type="Edm.String" MaxLength="20"/>
+        <Property Name="ZEV_Status"     Type="Edm.String" MaxLength="20"/>
+        <Property Name="WA_Status"      Type="Edm.String" MaxLength="20"/>
+      </EntityType>
+
+      <!-- ========= Associations ========= -->
+      <Association Name="Assoc_Installation_MeteringPoint">
+        <End Type="ZISU_HKN_SRV.Installation" Role="FromInstallation" Multiplicity="1"/>
+        <End Type="ZISU_HKN_SRV.MeteringPoint" Role="ToMeteringPoint" Multiplicity="1"/>
+      </Association>
+
+      <Association Name="Assoc_Installation_Devices">
+        <End Type="ZISU_HKN_SRV.Installation" Role="FromInstallation" Multiplicity="1"/>
+        <End Type="ZISU_HKN_SRV.Device"       Role="ToDevice"         Multiplicity="*"/>
+      </Association>
+
+      <Association Name="Assoc_Installation_Tariff">
+        <End Type="ZISU_HKN_SRV.Installation" Role="FromInstallation" Multiplicity="1"/>
+        <End Type="ZISU_HKN_SRV.Tariff"       Role="ToTariff"         Multiplicity="1"/>
+      </Association>
+
+      <Association Name="Assoc_Installation_BP">
+        <End Type="ZISU_HKN_SRV.Installation"   Role="FromInstallation" Multiplicity="1"/>
+        <End Type="ZISU_HKN_SRV.BusinessPartner" Role="ToBP"            Multiplicity="1"/>
+      </Association>
+
+      <Association Name="Assoc_Installation_PVDetails">
+        <End Type="ZISU_HKN_SRV.Installation" Role="FromInstallation" Multiplicity="1"/>
+        <End Type="ZISU_HKN_SRV.PVDetails"    Role="ToPV"            Multiplicity="0..1"/>
+      </Association>
+
+      <Association Name="Assoc_Installation_ProcessStatus">
+        <End Type="ZISU_HKN_SRV.Installation" Role="FromInstallation" Multiplicity="1"/>
+        <End Type="ZISU_HKN_SRV.ProcessStatus" Role="ToPS"           Multiplicity="0..1"/>
+      </Association>
+
+      <Association Name="Assoc_Installation_CA">
+        <End Type="ZISU_HKN_SRV.Installation"   Role="FromInstallation" Multiplicity="1"/>
+        <End Type="ZISU_HKN_SRV.ContractAccount" Role="ToCA"           Multiplicity="0..1"/>
+      </Association>
+
+      <!-- ========= EntityContainer ========= -->
+      <EntityContainer Name="ZISU_HKN_SRV_Entities" m:IsDefaultEntityContainer="true">
+        <EntitySet Name="InstallationSet"    EntityType="ZISU_HKN_SRV.Installation"/>
+        <EntitySet Name="MeteringPointSet"   EntityType="ZISU_HKN_SRV.MeteringPoint"/>
+        <EntitySet Name="DeviceSet"          EntityType="ZISU_HKN_SRV.Device"/>
+        <EntitySet Name="TariffSet"          EntityType="ZISU_HKN_SRV.Tariff"/>
+        <EntitySet Name="BusinessPartnerSet" EntityType="ZISU_HKN_SRV.BusinessPartner"/>
+        <EntitySet Name="ContractAccountSet" EntityType="ZISU_HKN_SRV.ContractAccount"/>
+        <EntitySet Name="PVDetailsSet"       EntityType="ZISU_HKN_SRV.PVDetails"/>
+        <EntitySet Name="ProcessStatusSet"   EntityType="ZISU_HKN_SRV.ProcessStatus"/>
+
+        <!-- AssociationSets -->
+        <AssociationSet Name="AS_Installation_MeteringPoint"
+                        Association="ZISU_HKN_SRV.Assoc_Installation_MeteringPoint">
+          <End Role="FromInstallation" EntitySet="InstallationSet"/>
+          <End Role="ToMeteringPoint"  EntitySet="MeteringPointSet"/>
+        </AssociationSet>
+
+        <AssociationSet Name="AS_Installation_Devices"
+                        Association="ZISU_HKN_SRV.Assoc_Installation_Devices">
+          <End Role="FromInstallation" EntitySet="InstallationSet"/>
+          <End Role="ToDevice"         EntitySet="DeviceSet"/>
+        </AssociationSet>
+
+        <AssociationSet Name="AS_Installation_Tariff"
+                        Association="ZISU_HKN_SRV.Assoc_Installation_Tariff">
+          <End Role="FromInstallation" EntitySet="InstallationSet"/>
+          <End Role="ToTariff"         EntitySet="TariffSet"/>
+        </AssociationSet>
+
+        <AssociationSet Name="AS_Installation_BP"
+                        Association="ZISU_HKN_SRV.Assoc_Installation_BP">
+          <End Role="FromInstallation" EntitySet="InstallationSet"/>
+          <End Role="ToBP"             EntitySet="BusinessPartnerSet"/>
+        </AssociationSet>
+
+        <AssociationSet Name="AS_Installation_PVDetails"
+                        Association="ZISU_HKN_SRV.Assoc_Installation_PVDetails">
+          <End Role="FromInstallation" EntitySet="InstallationSet"/>
+          <End Role="ToPV"             EntitySet="PVDetailsSet"/>
+        </AssociationSet>
+
+        <AssociationSet Name="AS_Installation_ProcessStatus"
+                        Association="ZISU_HKN_SRV.Assoc_Installation_ProcessStatus">
+          <End Role="FromInstallation" EntitySet="InstallationSet"/>
+          <End Role="ToPS"             EntitySet="ProcessStatusSet"/>
+        </AssociationSet>
+
+        <AssociationSet Name="AS_Installation_CA"
+                        Association="ZISU_HKN_SRV.Assoc_Installation_CA">
+          <End Role="FromInstallation" EntitySet="InstallationSet"/>
+          <End Role="ToCA"             EntitySet="ContractAccountSet"/>
+        </AssociationSet>
+      </EntityContainer>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>
