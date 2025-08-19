@@ -13,6 +13,16 @@
             "id": "ui5template.basicSAPUI5ApplicationProject",
             "version": "1.40.12",
             "toolsId": "014178c0-f88a-483d-91ff-3aecf5669255"
+        },
+        "dataSources": {
+            "mainService": {
+                "uri": "/sap/opu/odata/sap/ZISU_HKN_SRV/",
+                "type": "OData",
+                "settings": {
+                    "odataVersion": "2.0",
+                    "localUri": "localservice/metadata/metadata.xml"
+                }
+            }
         }
     },
     "sap.ui": {
@@ -52,6 +62,12 @@
             "cozy": true
         },
         "models": {
+            "": {
+                "dataSource": "mainService",
+                "settings": {
+                    "useBatch": false
+                }
+            },
             "i18n": {
                 "type": "sap.ui.model.resource.ResourceModel",
                 "settings": {
